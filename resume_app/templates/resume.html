@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin Kumar | Resume</title>
+    {% load static %}
+    <link rel="preload" href="{% static 'style.css' %}" as="style">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        /* Critical CSS inline for faster loading */
+        body{background:#157ce3;font-family:Arial,sans-serif;margin:0;padding:0}
+        .resume{max-width:800px;margin:40px auto;background:#14a01b;padding:30px;box-shadow:0 0 10px rgba(196,14,14,.1)}
+        .contact-form{background:#f9f9f9;padding:20px;margin:20px 0;border-radius:5px}
+        .btn{background:#007bff;color:white;padding:10px 20px;border:none;border-radius:5px;cursor:pointer}
+        .btn:hover{background:#0056b3}
+        .stats{background:#e9ecef;padding:10px;margin:10px 0;border-radius:5px}
+    </style>
+</head>
+<body>
+
+<div class="resume">
+    <!-- Feature 25: View counter display -->
+    <div class="stats">
+        <small>Views: {{ view_count }} | Last visit: {{ last_visit }}</small>
+        <a href="{% url 'download_resume' %}" class="btn" style="float:right">📄 Download PDF</a>
+    </div>
+    
+    <h1>Sachin Kumar</h1>
+    <p class="role">Python / Django Developer</p>
+    <p>Email: sachin@email.com | Phone: 9XXXXXXXXX</p>
+
+    <h2>Profile</h2>
+    <p>BCA graduate with interest in backend development and Django.</p>
+
+    <h2>Skills</h2>
+    <ul>
+        <li>Python</li>
+        <li>Django</li>
+        <li>HTML & CSS</li>
+        <li>SQL</li>
+        <li>Machine Learning</li>
+        <li>Streamlit</li>
+    </ul>
+
+    <h2>Education</h2>
+    <p>BCA – Seshadripuram First Grade College (2021–2024)</p>
+
+    <h2>Projects</h2>
+    <ul>
+        <li>Resume Website (Django)</li>
+        <li>Weather Application</li>
+        <li>Diabetes Predictor (ML + Streamlit)</li>
+        <li>Sentiment Analysis Tool</li>
+    </ul>
+    
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h3>📧 Contact Me</h3>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required style="width:100%;margin:5px 0;padding:8px">
+            <input type="email" id="email" placeholder="Your Email" required style="width:100%;margin:5px 0;padding:8px">
+            <textarea id="message" placeholder="Your Message" required style="width:100%;margin:5px 0;padding:8px;height:80px"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <div id="contactResult"></div>
+    </div>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
+    };
+    
+    try {
+        const response = await fetch('/contact/', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        document.getElementById('contactResult').innerHTML = 
+            `<p style="color:green">✅ ${result.message}</p>`;
+        document.getElementById('contactForm').reset();
+    } catch (error) {
+        document.getElementById('contactResult').innerHTML = 
+            `<p style="color:red">❌ Error sending message</p>`;
+    }
+});
+</script>
+
+</body>
+</html>

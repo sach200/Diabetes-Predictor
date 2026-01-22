@@ -1,0 +1,43 @@
+/* Optimized CSS with minimal rules */
+body {
+    background-color: #157ce3;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.resume {
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgb(20, 160, 27);
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(196, 14, 14, 0.1);
+    border-radius: 8px;
+}
+
+h1 {
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.role {
+    color: #ddd;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin-top: 25px;
+    border-bottom: 1px solid #ccc;
+    color: #fff;
+    padding-bottom: 5px;
+}
+
+p, li {
+    color: #f0f0f0;
+    line-height: 1.5;
+}
+
+ul {
+    padding-left: 20px;
+}
